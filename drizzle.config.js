@@ -1,12 +1,12 @@
-const {defineConfig} = require("drizzle-kit");
+const { defineConfig } = require("drizzle-kit");
 
 const config = defineConfig({
-    dialect: "postgresql",
-    out: "./drizzle", // Where is the migrated schema and all of that
-    schema: "./drizzle/schema.js",
-    dbCredentials: {
-        url: "postgres://postgres:admin@localhost:5432/mydb"
-    }
-})
+  dialect: "postgresql",
+  out: "./drizzle", // Where is the migrated schema and all of that
+  schema: "./drizzle/schema.js",
+  dbCredentials: {
+    url: process.env.DATABASE_URL,
+  },
+});
 
-module.exports = config
+module.exports = config;
